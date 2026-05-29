@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roulette</title>
+<link rel="stylesheet" href="roulette.css">
+</head>
+<body>
+
+<div id="overlay" class="show"></div>
+
+
+<div class="roulette-container" id="rouletteWheelContainer">
+    <div class="roulette-wheel" id="rouletteWheel"></div>
+    <div class="roulette-pointer"></div>
+</div>
+
+<div class="bet-panel" id="betPanel">
+    <input type="number" id="betAmount" placeholder="Введите ставку">
+    <div class="bet-options">
+        <input type="radio" id="red" name="betColor" value="red">
+        <label for="red">Красное</label>
+        <input type="radio" id="black" name="betColor" value="black">
+        <label for="black">Чёрное</label>
+        <input type="radio" id="green" name="betColor" value="green">
+        <label for="green">Зелёное</label>
+    </div>
+    <button id="spinBtn">Крутить</button>
+</div>
+
+<a href="index.html" class="back nav-link">← Назад</a>
+<div id="result"></div>
+<div id="flyCursor">
+    <img src="cursor.png">
+</div>
+<div class="cursor-aura"></div>
+<script src="api.js"></script>
+<script src="balance.js"></script>
+<script src="roulette.js"></script>
+<script src="transition.js"></script>
+<script>
+if (window.matchMedia("(pointer: fine)").matches) {
+  const script = document.createElement("script");
+  script.src = "cursor.js";
+  document.body.appendChild(script);
+}
+</script>
+</body>
+</html>

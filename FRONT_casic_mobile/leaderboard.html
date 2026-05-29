@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Топ игроков</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div id="overlay" class="show"></div>
+    <div id="customCursor"></div>
+
+    <main class="panel-page">
+      <div class="panel-shell">
+        <div class="panel-topbar">
+          <a href="index.html" class="panel-back nav-link">Назад</a>
+          <div class="panel-balance">Баланс: <span id="balanceAmount">0</span></div>
+        </div>
+
+        <section class="panel-hero">
+          <h1>Топ игроков</h1>
+          <p>Рейтинг по суммарному профиту и винрейту.</p>
+        </section>
+
+        <section class="panel-card">
+          <h2>Лидерборд</h2>
+          <div id="leaderboardList" class="leaderboard-list"></div>
+          <div id="pageError"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="balance.js"></script>
+    <script src="transition.js"></script>
+    <script src="panel.js"></script>
+    <script>
+      panelHelpers.loadPage({
+        async load() {
+          const rows = await panelHelpers.api.get("/stats/leaderboard?limit=25");
+          panelHelpers.renderLeaderboard(document.getElementById("leaderboardList"), rows);
+        }
+      });
+    </script>
+  </body>
+</html>

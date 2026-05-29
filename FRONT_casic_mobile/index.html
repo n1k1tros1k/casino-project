@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casino</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="overlay" class="show"></div>
+    <div id="customCursor"></div>
+
+    <div class="header">
+      <h1>ONLINE CASINO</h1>
+      <div class="balance">Баланс: <span id="balanceAmount">0</span></div>
+    </div>
+
+    <div class="game-selection">
+      <div class="card-container">
+        <a href="roulette.html" class="card nav-link roulette">
+          <div class="card-label"><span>ROULETTE</span></div>
+        </a>
+      </div>
+      <div class="card-container">
+        <a href="blackjack.html" class="card nav-link blackjack">
+          <div class="card-label"><span>BLACKJACK</span></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="buttons-background">
+      <div class="menu-zone">
+        <div class="menu-buttons">
+          <a href="profile.html" class="menu-link nav-link">Профиль</a>
+          <a href="stats.html" class="menu-link nav-link">Статистика</a>
+          <a href="leaderboard.html" class="menu-link nav-link">Топ игроков</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="cursor-dock is-collapsed" id="cursorDock" aria-label="Выбор курсора">
+      <button type="button" class="cursor-dock__handle" id="cursorDockToggle" aria-expanded="false" aria-controls="cursorDockPanel">
+        <span class="cursor-dock__handle-icon">
+          <img src="images/pointer.png" alt="" />
+        </span>
+        <span class="cursor-dock__handle-text">Выбрать курсор</span>
+      </button>
+
+      <div class="cursor-dock__sheet" id="cursorDockPanel">
+        <div class="cursor-dock__header">
+          <div>
+            <span class="cursor-dock__eyebrow">Cursor Lounge</span>
+            <h2 class="cursor-dock__title">Выбор мухи</h2>
+          </div>
+          <p class="cursor-dock__text">Панель сохраняет выбор локально и сразу применяет курсор в лобби.</p>
+        </div>
+
+        <div class="cursor-dock__actions">
+          <button type="button" class="cursor-card cursor-card--random" id="cursorRandomBtn">
+            <span class="cursor-card__preview cursor-card__preview--random"><img src="images/random.png" alt="" /></span>
+            <span class="cursor-card__meta"><strong>Случайно</strong><small>Подобрать муху автоматически</small></span>
+          </button>
+        </div>
+
+        <div class="cursor-grid">
+          <button type="button" class="cursor-card" data-cursor-src="images/pointer.png">
+            <span class="cursor-card__preview"><img src="images/pointer.png" alt="" /></span>
+            <span class="cursor-card__meta"><strong>Классика</strong><small>Базовый неон</small></span>
+          </button>
+          <button type="button" class="cursor-card" data-cursor-src="images/pointer_2.png">
+            <span class="cursor-card__preview"><img src="images/pointer_2.png" alt="" /></span>
+            <span class="cursor-card__meta"><strong>Хром</strong><small>Металлический блеск</small></span>
+          </button>
+          <button type="button" class="cursor-card" data-cursor-src="images/pointer_3.png">
+            <span class="cursor-card__preview"><img src="images/pointer_3.png" alt="" /></span>
+            <span class="cursor-card__meta"><strong>Карбон</strong><small>Тёмное крыло</small></span>
+          </button>
+          <button type="button" class="cursor-card" data-cursor-src="images/pointer_4.png">
+            <span class="cursor-card__preview"><img src="images/pointer_4.png" alt="" /></span>
+            <span class="cursor-card__meta"><strong>Мини</strong><small>Лёгкий силуэт</small></span>
+          </button>
+          <button type="button" class="cursor-card" data-cursor-src="images/pointer_5.png">
+            <span class="cursor-card__preview"><img src="images/pointer_5.png" alt="" /></span>
+            <span class="cursor-card__meta"><strong>Золото</strong><small>Тёплое свечение</small></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+<div id="flyCursor">
+    <img src="cursor.png">
+</div>
+    <script src="api.js"></script>
+    <script src="balance.js"></script>
+    <script src="transition.js"></script>
+    <script src="script.js"></script>
+  <script src="cursor.js"></script>
+  </body>
+</html>

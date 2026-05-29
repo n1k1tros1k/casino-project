@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Профиль</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div id="overlay" class="show"></div>
+    <div id="customCursor"></div>
+
+    <main class="panel-page">
+      <div class="panel-shell">
+        <div class="panel-topbar">
+          <a href="index.html" class="panel-back nav-link">Назад</a>
+          <div class="panel-balance">Баланс: <span id="balanceAmount">0</span></div>
+        </div>
+
+        <section class="panel-hero">
+          <h1>Профиль</h1>
+          <p id="profileName">Загрузка...</p>
+        </section>
+
+        <section class="metric-grid" id="profileMetrics"></section>
+
+        <section class="panel-grid">
+          <article class="panel-card">
+            <h2>История игр</h2>
+            <div id="profileHistory" class="history-list"></div>
+          </article>
+          <article class="panel-card" id="pageError">
+            <h2>О профиле</h2>
+            <div class="panel-loading">Загружаем данные игрока...</div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="balance.js"></script>
+    <script src="transition.js"></script>
+    <script src="panel.js"></script>
+    <script>
+      panelHelpers.loadPage({
+        async load() {
+          const profile = await panelHelpers.api.get("/profile");
+          const summary = await panelHelpers.api.get("/stats/summary");
+          const history = await panelHelpers.api.get("/stats/history?limit=10");
+
+          document.getElementById("profileName").textContent = `Игрок: ${profile.username}`;
+
+          panelHelpers.renderMetricGrid(document.getElementById("profileMetrics"), [
+            { label: "Текущий баланс", value: profile.balance },
+            { label: "Всего игр", value: summary.totalGames },
+            { label: "Победы", value: summary.wins },
+            { label: "Поражения", value: summary.losses },
+            { label: "Общий профит", value: summary.totalProfit },
+            { label: "Винрейт", value: `${Number(summary.winRate || 0).toFixed(1)}%` }
+          ]);
+
+          panelHelpers.renderHistory(document.getElementById("profileHistory"), history);
+          document.getElementById("pageError").innerHTML = `
+            <h2>Сводка</h2>
+            <div class="panel-empty">Макс. выигрыш: ${summary.biggestWin}<br>Макс. проигрыш: ${summary.biggestLoss}<br>Всего ставок: ${summary.totalBet}<br>Всего выплат: ${summary.totalPayout}</div>
+          `;
+        }
+      });
+    </script>
+    <script src="cursor.js"></script>
+  </body>
+</html>

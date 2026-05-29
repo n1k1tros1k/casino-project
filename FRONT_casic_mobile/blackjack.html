@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Blackjack</title>
+<link rel="stylesheet" href="blackjack.css">
+</head>
+<body>
+
+<div id="overlay" class="show"></div>
+
+
+<div class="game">
+    <div id="dealerCards" class="cards top-cards">
+        <div class="icon-container">
+            <img id="dealerIcon" class="icon" src="images/dealer.png">
+            <div class="score" id="dealerScore">0</div>
+        </div>
+    </div>
+
+    <div id="playerCards" class="cards top-cards">
+        <div class="icon-container">
+            <img id="playerIcon" class="icon" src="images/player.png">
+            <div class="score" id="playerScore">0</div>
+        </div>
+    </div>
+
+    <div id="startPanel" class="start-panel">
+        <div class="start-content">
+            <input type="number" id="betInput" class="bet-input" placeholder="Ставка">
+            <button id="startBtn">Начать</button>
+            <a href="index.html" id="backBtn" class="backBtn nav-link">← Назад</a>
+        </div>
+    </div>
+</div>
+<div id="flyCursor">
+    <img src="cursor.png">
+</div>
+<div class="action-buttons" id="actionButtons">
+    <button id="hitBtn">Взять карту</button>
+    <button id="standBtn">Стоп</button>
+</div>
+
+
+<div class="cursor-aura"></div>
+<script src="api.js"></script>
+<script src="balance.js"></script>
+<script src="transition.js"></script>
+<script src="blackjack.js"></script>
+<script>
+if (window.matchMedia("(pointer: fine)").matches) {
+  const script = document.createElement("script");
+  script.src = "cursor.js";
+  document.body.appendChild(script);
+}
+</script>
+</body>
+</html>

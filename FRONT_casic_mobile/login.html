@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div id="particles-js"></div>
+<div class="cursor-aura" aria-hidden="true"></div>
+<div class="fly-cursor" id="flyCursor" aria-hidden="true">
+    <img id="flyCursorImage" src="images/pointer.png" alt="">
+</div>
+
+<div class="auth-wrap">
+    <div class="auth-card" id="authCard">
+        <section class="auth-face auth-front">
+            <form class="auth-form" id="loginForm" autocomplete="off" novalidate>
+                <input type="text" class="auth-decoy" tabindex="-1" autocomplete="username">
+                <input type="password" class="auth-decoy" tabindex="-1" autocomplete="current-password">
+
+                <h2>ВХОД</h2>
+                <p>С возвращением</p>
+
+                <div class="input-box">
+                    <input type="text" id="loginUsername" name="login_user_manual" required
+                        autocomplete="off" autocapitalize="off" autocorrect="off"
+                        spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder=" ">
+                    <label for="loginUsername">Логин</label>
+                    <span class="line"></span>
+                </div>
+
+                <!-- ✅ FIX 1: input + button обёрнуты в .input-field -->
+                <div class="input-box password-box">
+                    <div class="input-field">
+                        <input type="password" id="loginPassword" name="login_password_manual" required
+                            autocomplete="new-password" autocapitalize="off" autocorrect="off"
+                            spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder=" ">
+                        <button type="button" class="toggle-password" data-toggle-password aria-label="Показать пароль">
+                            <svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                            <svg class="eye-icon eye-closed" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 12s3.5-7 9-7c2.2 0 4.2.8 5.8 2M21 12s-3.5 7-9 7c-2.2 0-4.2-.8-5.8-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <label for="loginPassword">Пароль</label>
+                    <span class="line"></span>
+                </div>
+
+                <div class="buttons login-buttons">
+                    <button class="btn login-btn" type="submit">Войти</button>
+                    <button class="btn register-btn" type="button" id="openRegisterBtn">Регистрация</button>
+                </div>
+
+                <div class="status" id="loginStatus"></div>
+            </form>
+        </section>
+
+        <section class="auth-face auth-back">
+            <form class="auth-form" id="registerForm" autocomplete="off" novalidate>
+                <input type="text" class="auth-decoy" tabindex="-1" autocomplete="username">
+                <input type="password" class="auth-decoy" tabindex="-1" autocomplete="new-password">
+
+                <h2>РЕГИСТРАЦИЯ</h2>
+                <p>Создай аккаунт</p>
+
+                <div class="input-box">
+                    <input type="text" id="registerUsername" name="register_user_manual" required
+                        autocomplete="off" autocapitalize="off" autocorrect="off"
+                        spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder=" ">
+                    <label for="registerUsername">Логин</label>
+                    <span class="line"></span>
+                </div>
+
+                <!-- ✅ FIX 1: input + button обёрнуты в .input-field -->
+                <div class="input-box password-box">
+                    <div class="input-field">
+                        <input type="password" id="registerPassword" name="register_password_manual" required
+                            autocomplete="new-password" autocapitalize="off" autocorrect="off"
+                            spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder=" ">
+                        <button type="button" class="toggle-password" data-toggle-password aria-label="Показать пароль">
+                            <svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                            <svg class="eye-icon eye-closed" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 12s3.5-7 9-7c2.2 0 4.2.8 5.8 2M21 12s-3.5 7-9 7c-2.2 0-4.2-.8-5.8-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <label for="registerPassword">Пароль</label>
+                    <span class="line"></span>
+                </div>
+
+                <!-- ✅ FIX 1: input + button обёрнуты в .input-field -->
+                <div class="input-box password-box">
+                    <div class="input-field">
+                        <input type="password" id="registerPasswordRepeat" name="register_password_repeat_manual" required
+                            autocomplete="new-password" autocapitalize="off" autocorrect="off"
+                            spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder=" ">
+                        <button type="button" class="toggle-password" data-toggle-password aria-label="Показать пароль">
+                            <svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                            <svg class="eye-icon eye-closed" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 12s3.5-7 9-7c2.2 0 4.2.8 5.8 2M21 12s-3.5 7-9 7c-2.2 0-4.2-.8-5.8-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <label for="registerPasswordRepeat">Повтори пароль</label>
+                    <span class="line"></span>
+                </div>
+
+                <div class="buttons register-buttons">
+                    <button class="btn login-btn" type="submit">Создать аккаунт</button>
+                    <button class="btn back-btn" type="button" id="backToLoginBtn">Назад ко входу</button>
+                </div>
+
+                <div class="status" id="registerStatus"></div>
+            </form>
+        </section>
+    </div>
+</div>
+
+<aside class="cursor-picker" id="cursorPicker" aria-label="Выбор курсора">
+    <div class="cursor-picker__header">
+        <div>
+            <span class="cursor-picker__eyebrow">Настройка курсора</span>
+            <h3 class="cursor-picker__title">Муха-курсор</h3>
+        </div>
+        <button type="button" class="cursor-picker__toggle" id="cursorPickerToggle" aria-expanded="false" aria-controls="cursorPickerPanel">
+            Выбор мухи
+        </button>
+    </div>
+    <div class="cursor-picker__panel" id="cursorPickerPanel">
+        <p class="cursor-picker__text">Выбранный вариант сохраняется локально и сразу применяется на странице входа.</p>
+        <div class="cursor-picker__actions">
+            <button type="button" class="cursor-chip cursor-chip--random" id="cursorRandomBtn">
+                <span class="cursor-chip__preview cursor-chip__preview--random"><img src="images/random.png" alt=""></span>
+                <span class="cursor-chip__meta"><strong>Случайно</strong><small>Выбрать муху за тебя</small></span>
+            </button>
+        </div>
+        <div class="cursor-grid">
+            <button type="button" class="cursor-chip" data-cursor-src="images/pointer.png">
+                <span class="cursor-chip__preview"><img src="images/pointer.png" alt=""></span>
+                <span class="cursor-chip__meta"><strong>Классика</strong><small>Базовый неон</small></span>
+            </button>
+            <button type="button" class="cursor-chip" data-cursor-src="images/pointer_2.png">
+                <span class="cursor-chip__preview"><img src="images/pointer_2.png" alt=""></span>
+                <span class="cursor-chip__meta"><strong>Хром</strong><small>Металлический блеск</small></span>
+            </button>
+            <button type="button" class="cursor-chip" data-cursor-src="images/pointer_3.png">
+                <span class="cursor-chip__preview"><img src="images/pointer_3.png" alt=""></span>
+                <span class="cursor-chip__meta"><strong>Карбон</strong><small>Тёмное крыло</small></span>
+            </button>
+            <button type="button" class="cursor-chip" data-cursor-src="images/pointer_4.png">
+                <span class="cursor-chip__preview"><img src="images/pointer_4.png" alt=""></span>
+                <span class="cursor-chip__meta"><strong>Мини</strong><small>Лёгкий силуэт</small></span>
+            </button>
+            <button type="button" class="cursor-chip" data-cursor-src="images/pointer_5.png">
+                <span class="cursor-chip__preview"><img src="images/pointer_5.png" alt=""></span>
+                <span class="cursor-chip__meta"><strong>Золото</strong><small>Тёплое свечение</small></span>
+            </button>
+        </div>
+    </div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="api.js"></script>
+<script src="login.js"></script>
+
+</body>
+</html>
+
+

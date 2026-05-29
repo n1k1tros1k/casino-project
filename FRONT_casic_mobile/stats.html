@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Статистика</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div id="overlay" class="show"></div>
+    <div id="customCursor"></div>
+
+    <main class="panel-page">
+      <div class="panel-shell">
+        <div class="panel-topbar">
+          <a href="index.html" class="panel-back nav-link">Назад</a>
+          <div class="panel-balance">Баланс: <span id="balanceAmount">0</span></div>
+        </div>
+
+        <section class="panel-hero">
+          <h1>Статистика</h1>
+          <p>Личная сводка и глобальные показатели казино.</p>
+        </section>
+
+        <section class="metric-grid" id="statsMetrics"></section>
+
+        <section class="panel-grid">
+          <article class="panel-card">
+            <h2>Глобальная сводка</h2>
+            <div id="globalStats" class="history-list"></div>
+          </article>
+          <article class="panel-card" id="pageError">
+            <h2>Последние игры</h2>
+            <div id="statsHistory" class="history-list"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="balance.js"></script>
+    <script src="transition.js"></script>
+    <script src="panel.js"></script>
+    <script>
+      panelHelpers.loadPage({
+        async load() {
+          const summary = await panelHelpers.api.get("/stats/summary");
+          const global = await panelHelpers.api.get("/stats/global");
+          const history = await panelHelpers.api.get("/stats/history?limit=12");
+
+          panelHelpers.renderMetricGrid(document.getElementById("statsMetrics"), [
+            { label: "Всего игр", value: summary.totalGames },
+            { label: "Победы", value: summary.wins },
+            { label: "Поражения", value: summary.losses },
+            { label: "Общий профит", value: summary.totalProfit },
+            { label: "Макс. выигрыш", value: summary.biggestWin },
+            { label: "Винрейт", value: `${Number(summary.winRate || 0).toFixed(1)}%` }
+          ]);
+
+          document.getElementById("globalStats").innerHTML = `
+            <div class="panel-empty">
+              Всего игр: ${global.totalGames}<br>
+              Победы: ${global.wins}<br>
+              Поражения: ${global.losses}<br>
+              Общий профит: ${global.totalProfit}<br>
+              Макс. выигрыш: ${global.biggestWin}<br>
+              Макс. проигрыш: ${global.biggestLoss}
+            </div>
+          `;
+
+          panelHelpers.renderHistory(document.getElementById("statsHistory"), history);
+          document.getElementById("pageError").querySelector("h2").textContent = "Последние игры";
+        }
+      });
+    </script>
+  </body>
+</html>

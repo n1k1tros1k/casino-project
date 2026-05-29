@@ -1,0 +1,343 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: url("images/ruletka.png") no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: white;
+}
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: black;
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    z-index: 9998;
+}
+
+#overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+#overlay:not(.show){
+    opacity:0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    transition: opacity 0.8s ease;
+}
+
+/* Свечение под колесом */
+.roulette-glow {
+    position: fixed;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle,
+        rgba(255,255,255,0.25) 0%,
+        rgba(255,255,255,0.1) 40%,
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: 0;
+}
+
+/* Колесо */
+.roulette-container {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    margin-top: 80px;
+    transform-origin: center center;
+    transition: transform 0.8s ease, opacity 0.8s ease;
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+}
+
+.roulette-container.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.roulette-container.zoom {
+    transform: scale(1.2) translateY(80px);
+}
+
+.roulette-wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 5px solid rgb(243, 243, 241);
+    position: relative;
+    z-index: 2;
+    backface-visibility: hidden;
+    transform: rotate(0deg);
+    box-shadow:
+        0 0 20px rgba(247, 246, 246, 0.6),
+        0 0 40px rgba(255, 255, 254, 0.5),
+        0 0 80px rgba(255, 255, 255, 0.4);
+    background: conic-gradient(
+        green 0deg 27.69deg,
+        red 27.69deg 55.38deg,
+        black 55.38deg 83.07deg,
+        red 83.07deg 110.76deg,
+        black 110.76deg 138.45deg,
+        red 138.45deg 166.14deg,
+        black 166.14deg 193.83deg,
+        red 193.83deg 221.52deg,
+        black 221.52deg 249.21deg,
+        red 249.21deg 276.9deg,
+        black 276.9deg 304.59deg,
+        red 304.59deg 332.28deg,
+        black 332.28deg 360deg
+    );
+}
+
+/* Стрелка */
+.roulette-pointer {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 25px solid gold;
+    z-index: 3;
+}
+
+/* Панель ставок */
+.bet-panel {
+    margin-top: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    background: rgba(20,20,20,0.85);
+    backdrop-filter: blur(10px);
+    padding: 25px 35px;
+    border-radius: 18px;
+    width: 420px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,255,255,0.05);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 1;
+    transform: translateY(0);
+    z-index: 4;
+}
+
+.bet-panel.show {
+    opacity: 1;
+}
+
+.bet-panel.hide {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+/* Поле ввода */
+.bet-panel input[type="number"] {
+    width: 90%;
+    padding: 14px 16px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: 2px solid #ffd700;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+    box-shadow: 0 0 10px rgba(255,215,0,0.25);
+    transition: 0.25s ease;
+}
+
+.bet-panel input[type="number"]:focus {
+    box-shadow: 0 0 18px rgba(255,215,0,0.7);
+    transform: scale(1.03);
+}
+
+.bet-panel input[type="number"]::-webkit-outer-spin-button,
+.bet-panel input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Радиокнопки */
+.bet-options {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+}
+.bet-options input { display: none; }
+
+.bet-options label {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    background: rgba(255,255,255,0.06);
+    border: 2px solid transparent;
+    transition: all 0.25s ease;
+    font-weight: bold;
+    user-select: none;
+}
+
+.bet-options label:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 14px rgba(255,215,0,0.35);
+}
+
+#red:checked + label { background: red; color: white; }
+#black:checked + label { background: black; color: white; }
+#green:checked + label { background: green; color: white; }
+
+/* Кнопка Крутить */
+#spinBtn {
+    padding: 16px 50px;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(145deg, #ffd700, #e6c200);
+    border: 2px solid #b8860b;
+    border-radius: 18px;
+    cursor: pointer;
+    color: black;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 15px rgba(255,215,0,0.45);
+}
+
+#spinBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 24px rgba(255,215,0,0.75);
+}
+
+#spinBtn:active {
+    transform: scale(0.98);
+}
+
+/* Кнопка Назад */
+.back {
+    position: fixed;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    color: gold;
+    text-decoration: none;
+    padding: 10px 25px;
+    border: 2px solid gold;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.3);
+    transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s ease;
+    opacity: 1;
+    z-index: 5;
+}
+
+.back.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.back:hover {
+    background: rgba(255, 215, 0, 0.2);
+    transform: translateX(-50%) scale(1.05);
+}
+
+/* Результат */
+#result {
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 48px;
+    font-weight: bold;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#result.win { color: gold; }
+#result.lose { color: red; }
+
+/* Конфетти */
+.confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    z-index: 11;
+    pointer-events: none;
+    opacity: 1;
+    border-radius: 2px;
+}
+
+@keyframes confetti-fall {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(720deg); opacity: 0; }
+}
+
+/* Кастомный курсор */
+html, body, button, a, input, label {
+    cursor: none !important;
+}
+
+#customCursor {
+    width: 90px;
+    height: 90px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background: url('images/pointer.png') no-repeat center center;
+    background-size: contain;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: transform 0.02s ease-out;
+}
+
+.roulette-wheel::after {
+    content: "";
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    /* ЗОЛОТОЙ ГРАДИЕНТ */
+    background: radial-gradient(circle,
+        #beac03 0%,
+        #ceb10b 30%,
+        #ebc807 60%,
+        #b8860b 100%
+    );
+
+    /* ОБОДОК */
+    border: 4px solid #fbff02;
+
+    /* СВЕЧЕНИЕ */
+    box-shadow:
+        0 0 15px rgba(255,215,0,0.8),
+        inset 0 0 10px rgba(255,255,255,0.6),
+        inset 0 0 20px rgba(255,215,0,0.5);
+
+    z-index: 5;
+}
