@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/casino}
+    username: ${SPRING_DATASOURCE_USERNAME:casino}
+    password: ${SPRING_DATASOURCE_PASSWORD:casino}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  jackson:
+    time-zone: UTC
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:ChangeMeForProductionChangeMeForProduction123456}
+    expiration-seconds: ${APP_JWT_EXPIRATION_SECONDS:86400}
+
+springdoc:
+  api-docs:
+    path: /api/swagger-docs
+  swagger-ui:
+    path: /api/swagger
+    url: /api/swagger-docs
+    config-url: /api/swagger-docs/swagger-config
